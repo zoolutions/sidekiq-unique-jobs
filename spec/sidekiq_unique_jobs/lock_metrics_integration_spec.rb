@@ -4,13 +4,16 @@ RSpec.describe SidekiqUniqueJobs::LockMetrics do
   let(:middleware_client) { SidekiqUniqueJobs::Middleware::Client.new }
   let(:middleware_server) { SidekiqUniqueJobs::Middleware::Server.new }
 
+  # Metrics are bucketed per minute. Reading only the current minute misses the
+  # events an example recorded just before a minute boundary, so read the previous
+  # minute as well. Redis is flushed between examples, so nothing else is in it.
   def metrics_for(lock_type, event)
-    results = SidekiqUniqueJobs::LockMetrics.query(minutes: 1)
+    results = SidekiqUniqueJobs::LockMetrics.query(minutes: 2)
     results["#{lock_type}|#{event}"]
   end
 
   def total_for(event)
-    results = SidekiqUniqueJobs::LockMetrics.query(minutes: 1)
+    results = SidekiqUniqueJobs::LockMetrics.query(minutes: 2)
     results["total|#{event}"]
   end
 
