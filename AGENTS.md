@@ -11,7 +11,7 @@ sidekiq-unique-jobs is a Sidekiq middleware gem that prevents duplicate jobs fro
 
 - **Verify:** `bin/rubocop -P` (CI form) · `bundle exec rspec <specs> --tag ~perf` · `docs/**` (as `docs-ci.yml`): `cd docs && bin/rails g rails_icons:sync --library=lucide --force --quiet && bun install && bun run build:css && bundle exec rake lint && bundle exec rspec`
 - **Specs:** fast loop `bundle exec rspec <file>`; full suite `bin/rspec --require spec_helper --tag ~perf` (needs Redis, Toxiproxy for some: `REDIS_HOST`, `TOXI_REDIS_URL`, `TOXI_PROXY_HOST` as in `rspec.yml`); two worktrees at once: no, specs flush the one local Redis
-- **CI:** required `rubocop`, the eight `rspec (<ruby 3.2|3.3|3.4|4.0>, sidekiq_8.0|8.1)` legs; `coverage`, `Build & test` (`docs/**` only), `cubic · AI code reviewer`, `Gitar` also report; `CodeQL` and `CodeRabbit` are listed as required but no longer report; full suite on the PR; failure report none
+- **CI:** required `rubocop`, the eight `rspec (<ruby 3.2|3.3|3.4|4.0>, sidekiq_8.0|8.1)` legs; the two `rspec (4.1, sidekiq_8.0|8.1)` legs are not required but must be green; `coverage`, `Build & test` (`docs/**` only), `cubic · AI code reviewer`, `Gitar` also report; `CodeQL` and `CodeRabbit` are listed as required but no longer report; full suite on the PR; failure report none
 - **Review bot:** cubic
 - **Merge:** squash — `gh pr merge <PR> --squash --delete-branch`; fallback after the gate: `--admin` for the stale `CodeQL`/`CodeRabbit` required contexts
 - **PR contract:** `## Summary`, `## Test plan`; exactly one `type` and at least one `area` label (`## Labels`); Web UI change: before/after screenshots; lock, Lua or hot-path change: Redis command counts or the before/after bench
