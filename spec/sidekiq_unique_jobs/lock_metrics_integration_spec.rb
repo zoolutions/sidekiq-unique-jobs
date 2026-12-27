@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe SidekiqUniqueJobs::LockMetrics, redis_db: 3 do
+RSpec.describe SidekiqUniqueJobs::LockMetrics do
   let(:middleware_client) { SidekiqUniqueJobs::Middleware::Client.new }
   let(:middleware_server) { SidekiqUniqueJobs::Middleware::Server.new }
 

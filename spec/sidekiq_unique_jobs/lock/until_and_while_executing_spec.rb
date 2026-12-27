@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe SidekiqUniqueJobs::Lock::UntilAndWhileExecuting, redis_db: 3 do
+RSpec.describe SidekiqUniqueJobs::Lock::UntilAndWhileExecuting do
   let(:process_one)  { described_class.new(item_one, callback) }
   let(:unique)       { :until_and_while_executing }
   let(:queue)        { :another_queue }

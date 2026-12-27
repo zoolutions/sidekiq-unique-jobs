@@ -43,8 +43,11 @@ else
   }
 end
 
+# Once, before anything opens the pool: Sidekiq 8.1.8 raises on `config.redis=` after that.
+REDIS_OPTIONS = { url: "redis://#{ENV.fetch('REDIS_HOST', 'localhost')}:6379/0", driver: :ruby }.freeze
+
 Sidekiq.configure_server do |config|
-  config.redis = { port: 6379 }
+  config.redis = REDIS_OPTIONS
 
   config.server_middleware do |chain|
     chain.add SidekiqUniqueJobs::Middleware::Server
@@ -58,7 +61,7 @@ Sidekiq.configure_server do |config|
 end
 
 Sidekiq.configure_client do |config|
-  config.redis = { port: 6379 }
+  config.redis = REDIS_OPTIONS
 
   config.client_middleware do |chain|
     chain.add SidekiqUniqueJobs::Middleware::Client
@@ -111,16 +114,6 @@ RSpec.configure do |config|
   config.include SidekiqUniqueJobs::Testing
 
   Kernel.srand config.seed
-
-  config.before do
-    Sidekiq.configure_server do |conf|
-      conf.redis = { port: 6379 }
-    end
-
-    Sidekiq.configure_client do |conf|
-      conf.redis = { port: 6379 }
-    end
-  end
 
   config.after(:suite) do
     if ENV["REFLECT_DEBUG"]

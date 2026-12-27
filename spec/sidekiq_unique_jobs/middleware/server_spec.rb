@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe SidekiqUniqueJobs::Middleware::Server, redis_db: 9 do
+RSpec.describe SidekiqUniqueJobs::Middleware::Server do
   let(:middleware) { described_class.new }
 
   let(:queue) { "working" }
