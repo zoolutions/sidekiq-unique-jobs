@@ -2,10 +2,11 @@
 
 unless ENV.fetch("CI", false)
   RSpec.describe "SidekiqUniqueJobs::Lock::UntilAndWhileExecuting" do
+    let(:toxi_redis_url) { ENV.fetch("TOXI_REDIS_URL", "localhost:21212") }
+
     before do
       digests.delete_by_pattern("*")
-      toxi_redis_url = ENV.fetch("TOXI_REDIS_URL", "localhost:21212")
-      redis_url      = ENV.fetch("REDIS_URL", "localhost:6379")
+      redis_url = ENV.fetch("REDIS_URL", "localhost:6379")
 
       Toxiproxy.host = ENV.fetch("TOXI_PROXY_HOST", "http://127.0.0.1:8474")
       Toxiproxy.populate([
@@ -33,7 +34,7 @@ unless ENV.fetch("CI", false)
     end
 
     context "when latency is high" do
-      let(:toxic_pool) { Sidekiq::RedisConnection.create(REDIS_OPTIONS.merge(url: "redis://localhost:21212/0")) }
+      let(:toxic_pool) { Sidekiq::RedisConnection.create(REDIS_OPTIONS.merge(url: "redis://#{toxi_redis_url}/0")) }
 
       it "still locks" do
         Sidekiq::Testing.inline! do
